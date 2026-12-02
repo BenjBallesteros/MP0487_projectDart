@@ -140,7 +140,7 @@ void main() {
       expect(finalTotal, closeTo(1349.54, 0.01));
     });
 
-    test('#9. should calculate 4-item purchase with 20% discount', () {
+    test('#9. should calculate 4-item purchase with 30% discount', () {
       final catalog = [
         Product(
           AppConstants.defaultLaptopId,
@@ -169,8 +169,8 @@ void main() {
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
       expect(subtotal, closeTo(1614.39, 0.01));
-      expect(discountRate, AppConstants.discountTier4Rate);
-      expect(finalTotal, closeTo(1291.51, 0.01));
+      expect(discountRate, AppConstants.discountTierRate);
+      expect(finalTotal, closeTo(1130.07, 0.01));
     });
 
     test('#10. should calculate 1-item purchase with no discount', () {
@@ -192,4 +192,38 @@ void main() {
       expect(finalTotal, closeTo(AppConstants.defaultLaptopPrice, 0.01));
     });
   });
+
+      test('#11. should apply 20% for 4 items below the minimum cart value', () {
+      final cart = [
+        Product(
+          AppConstants.defaultMouseId,
+          AppConstants.defaultMouseName,
+          AppConstants.defaultMousePrice,
+        ),
+        Product(
+          AppConstants.defaultMouseId,
+          AppConstants.defaultMouseName,
+          AppConstants.defaultMousePrice,
+        ),
+        Product(
+          AppConstants.defaultMouseId,
+          AppConstants.defaultMouseName,
+          AppConstants.defaultMousePrice,
+        ),
+        Product(
+          AppConstants.defaultMouseId,
+          AppConstants.defaultMouseName,
+          AppConstants.defaultMousePrice,
+        ),
+      ];
+      final subtotal = calculateSubtotal(cart); // 100.00
+      final discountRate = getDiscountRate(cart.length, subtotal);
+      final discountAmount = calculateDiscountAmount(subtotal, discountRate);
+      final finalTotal = calculateFinalTotal(subtotal, discountAmount);
+
+      expect(subtotal, closeTo(100.00, 0.01));
+      expect(discountRate, AppConstants.discountTier4Rate); // 0.20
+      expect(discountAmount, closeTo(20.00, 0.01));
+      expect(finalTotal, closeTo(80.00, 0.01));
+    });
 }
